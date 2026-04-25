@@ -6,6 +6,29 @@ $form_url = $is_edit
 
 function v($item, $key) { return htmlspecialchars($item[$key] ?? ''); }
 ?>
+<style>
+    /* Ensures the new select dropdowns match your custom text inputs */
+    select { 
+        width: 100%; 
+        padding: 0.85rem 1rem; 
+        background: #f9fafb;
+        border: 2px solid #e5e7eb; 
+        border-radius: 12px; 
+        font-size: 1rem; 
+        font-family: inherit;
+        color: var(--text-main);
+        margin-bottom: 1.25rem; 
+        transition: all 0.2s ease; 
+        appearance: none; /* Removes default browser styling for a cleaner look */
+    }
+    select:focus { 
+        outline: none; 
+        border-color: var(--teal); 
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(41, 99, 116, 0.15); 
+    }
+</style>
+
 <div class="card">
     <h2><?= $is_edit ? 'Edit' : 'Add' ?> <?= ucfirst($section) ?></h2>
 
@@ -18,6 +41,16 @@ function v($item, $key) { return htmlspecialchars($item[$key] ?? ''); }
     <?php if ($section === 'degrees'): ?>
         <label>Degree Name *</label>
         <input type="text" name="degree_name" value="<?= v($item,'degree_name') ?>" placeholder="e.g. BSc Computer Science" required>
+        
+        <label>Programme *</label>
+        <select name="programme" required>
+            <option value="" disabled <?= empty(v($item,'programme')) ? 'selected' : '' ?>>Select your programme</option>
+            <option value="Computer Science" <?= v($item,'programme') === 'Computer Science' ? 'selected' : '' ?>>Computer Science</option>
+            <option value="Software Engineering" <?= v($item,'programme') === 'Software Engineering' ? 'selected' : '' ?>>Software Engineering</option>
+            <option value="Business Management" <?= v($item,'programme') === 'Business Management' ? 'selected' : '' ?>>Business Management</option>
+            <option value="Artificial Intelligence" <?= v($item,'programme') === 'Artificial Intelligence' ? 'selected' : '' ?>>Artificial Intelligence</option>
+        </select>
+
         <label>Institution *</label>
         <input type="text" name="institution" value="<?= v($item,'institution') ?>" placeholder="e.g. University of Eastminster" required>
         <label>Official Degree Page URL</label>
@@ -58,6 +91,15 @@ function v($item, $key) { return htmlspecialchars($item[$key] ?? ''); }
     <?php elseif ($section === 'employment'): ?>
         <label>Job Title *</label>
         <input type="text" name="job_title" value="<?= v($item,'job_title') ?>" placeholder="e.g. Senior Software Engineer" required>
+        
+        <label>Industry Sector *</label>
+        <select name="industry_sector" required>
+            <option value="" disabled <?= empty(v($item,'industry_sector')) ? 'selected' : '' ?>>Select industry sector</option>
+            <option value="IT" <?= v($item,'industry_sector') === 'IT' ? 'selected' : '' ?>>IT</option>
+            <option value="Finance" <?= v($item,'industry_sector') === 'Finance' ? 'selected' : '' ?>>Finance</option>
+            <option value="Other" <?= v($item,'industry_sector') === 'Other' ? 'selected' : '' ?>>Other</option>
+        </select>
+
         <label>Company *</label>
         <input type="text" name="company" value="<?= v($item,'company') ?>" placeholder="e.g. Google" required>
         <div class="row2">

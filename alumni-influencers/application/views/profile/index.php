@@ -112,7 +112,7 @@ function render_section($title, $icon, $items, $section, $columns) {
 }
 ?>
 
-<?php render_section('Degrees', $icon_degrees, $degrees, 'degrees', ['degree_name' => 'Degree', 'institution' => 'Institution', 'completion_date' => 'Completed', 'degree_url' => 'Link']); ?>
+<?php render_section('Degrees', $icon_degrees, $degrees, 'degrees', ['degree_name' => 'Degree', 'programme' => 'Programme', 'institution' => 'Institution', 'completion_date' => 'Completed', 'degree_url' => 'Link']); ?>
 <?php render_section('Certifications', $icon_certs, $certifications, 'certifications', ['cert_name' => 'Certification', 'issuing_body' => 'Issuing Body', 'completion_date' => 'Completed', 'cert_url' => 'Link']); ?>
 <?php render_section('Licences', $icon_licences, $licences, 'licences', ['licence_name' => 'Licence', 'awarding_body' => 'Awarding Body', 'completion_date' => 'Completed', 'licence_url' => 'Link']); ?>
 <?php render_section('Short Courses', $icon_courses, $courses, 'courses', ['course_name' => 'Course', 'provider' => 'Provider', 'completion_date' => 'Completed', 'course_url' => 'Link']); ?>
@@ -136,6 +136,7 @@ function render_section($title, $icon, $items, $section, $columns) {
                 <tr>
                     <th>Job Title</th>
                     <th>Company</th>
+                    <th>Industry</th>
                     <th>Period</th>
                     <th style="text-align: right;">Action</th>
                 </tr>
@@ -143,6 +144,7 @@ function render_section($title, $icon, $items, $section, $columns) {
                 <tr>
                     <td style="font-weight: 700; color: var(--dark-blue);"><?= htmlspecialchars($e['job_title']) ?></td>
                     <td><?= htmlspecialchars($e['company']) ?></td>
+                    <td><span class="badge" style="background: rgba(41, 99, 116, 0.1); color: var(--teal); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;"><?= htmlspecialchars($e['industry_sector'] ?? '—') ?></span></td>
                     <td style="color: var(--text-muted); font-size: 0.95rem;">
                         <?= date('M Y', strtotime($e['start_date'])) ?> – 
                         <?= $e['end_date'] ? date('M Y', strtotime($e['end_date'])) : '<span class="badge" style="background: var(--success-bg); color: var(--success-text);">Current</span>' ?>

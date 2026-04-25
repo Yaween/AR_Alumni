@@ -105,12 +105,13 @@ class Profile_model extends CI_Model {
 
     public function add_degree($user_id, array $data)
     {
-        $errors = $this->_require(['degree_name' => 'Degree name', 'institution' => 'Institution'], $data);
+        $errors = $this->_require(['degree_name' => 'Degree name', 'institution' => 'Institution', 'programme' => 'Programme'], $data);
         if ( ! empty($errors)) return ['errors' => $errors];
 
         return $this->_insert('degrees', $user_id, [
             'degree_name'     => $this->_sanitize($data['degree_name']),
             'institution'     => $this->_sanitize($data['institution']),
+            'programme'       => $this->_sanitize($data['programme']),
             'degree_url'      => $this->_clean_url($data['degree_url'] ?? ''),
             'completion_date' => $this->_clean_date($data['completion_date'] ?? ''),
         ]);
@@ -118,12 +119,13 @@ class Profile_model extends CI_Model {
 
     public function update_degree($id, $user_id, array $data)
     {
-        $errors = $this->_require(['degree_name' => 'Degree name', 'institution' => 'Institution'], $data);
+        $errors = $this->_require(['degree_name' => 'Degree name', 'institution' => 'Institution', 'programme' => 'Programme'], $data);
         if ( ! empty($errors)) return ['errors' => $errors];
 
         return $this->_update('degrees', $id, $user_id, [
             'degree_name'     => $this->_sanitize($data['degree_name']),
             'institution'     => $this->_sanitize($data['institution']),
+            'programme'       => $this->_sanitize($data['programme']),
             'degree_url'      => $this->_clean_url($data['degree_url'] ?? ''),
             'completion_date' => $this->_clean_date($data['completion_date'] ?? ''),
         ]);
@@ -232,6 +234,7 @@ class Profile_model extends CI_Model {
         return $this->_insert('employment', $user_id, [
             'job_title'   => $this->_sanitize($data['job_title']),
             'company'     => $this->_sanitize($data['company']),
+            'industry_sector' => $this->_sanitize($data['industry_sector']),
             'start_date'  => $this->_clean_date($data['start_date']),
             'end_date'    => $this->_clean_date($data['end_date'] ?? ''),
             'description' => $this->_sanitize($data['description'] ?? ''),
@@ -246,6 +249,7 @@ class Profile_model extends CI_Model {
         return $this->_update('employment', $id, $user_id, [
             'job_title'   => $this->_sanitize($data['job_title']),
             'company'     => $this->_sanitize($data['company']),
+            'industry_sector' => $this->_sanitize($data['industry_sector']),
             'start_date'  => $this->_clean_date($data['start_date']),
             'end_date'    => $this->_clean_date($data['end_date'] ?? ''),
             'description' => $this->_sanitize($data['description'] ?? ''),

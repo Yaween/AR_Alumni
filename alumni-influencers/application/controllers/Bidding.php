@@ -202,6 +202,7 @@ class Bidding extends MY_Controller {
      */
     public function api_today()
     {
+        // $this->require_scope('read:alumni_of_the_day');
         $featured = $this->Bidding_model->get_todays_featured();
 
         if (!$featured) {

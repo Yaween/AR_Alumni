@@ -145,4 +145,5 @@ class ApiKey extends MY_Controller {
         // If JSON is valid, return it. Otherwise, fall back to standard POST variables.
         return (json_last_error() === JSON_ERROR_NONE) ? $json : $this->input->post(NULL, TRUE);
     }
+
 }
